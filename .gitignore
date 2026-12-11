@@ -1,0 +1,9 @@
+# Keep original RAW camera exports and source media local (optimized copies live in assets/)
+/*.ARW
+/*.arw
+/*.JPG
+/*.jpg
+/*.mp4
+/*.mp3
+/*.textClipping
+.DS_Store

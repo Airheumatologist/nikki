@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Nhi Yen Kieu</title>
+  <meta name="description" content="A birthday celebration for Nhi Yen Kieu (Nikki), featuring her custom song, favorite trips, and wishes for a hundred more years together.">
+  <meta name="theme-color" content="#fff5f8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe4ee'/%3E%3Cpath d='M32 49s-16-9.8-16-22.2C16 20.5 21 16 26.6 16c3.2 0 5.4 1.6 5.4 1.6S34.2 16 37.4 16C43 16 48 20.5 48 26.8 48 39.2 32 49 32 49z' fill='%23d63b6c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="nav-brand">Nikki</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#song">Her song</a>
+        <a href="#memories">Our adventures</a>
+        <a href="#letter">Birthday note</a>
+        <a href="#wish">Make a wish</a>
+      </nav>
+      <button type="button" class="nav-audio-btn" id="nav-audio-btn" aria-label="Play Nhi Yen Kieu, That's You">
+        <span class="audio-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="nav-audio-label">Play song</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1 id="hero-title" class="hero-title">Happy Birthday, Nikki</h1>
+        <p class="hero-subtitle">For Nhi Yen Kieu, the one who makes every Tuesday movie night, road trip, and ordinary afternoon feel like a celebration.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" id="hero-play-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/>
+            </svg>
+            <span id="hero-play-label">Play your song</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Featured birthday photos">
+        <button type="button" class="stage-photo stage-photo-left" data-photo-index="1" aria-label="Open photo: Black Canyon Kayak">
+          <img src="assets/photos/black-canyon-kayak.webp" alt="Nikki and Vinay smiling together in a red kayak on deep blue canyon water" width="1350" height="1800">
+        </button>
+        <button type="button" class="stage-photo stage-photo-center" data-photo-index="0" aria-label="Open photo: Zion Canyon Road">
+          <img src="assets/photos/zion-couple.webp" alt="Nikki and Vinay smiling together in front of red rock canyon cliffs in Utah" width="1800" height="1200" fetchpriority="high">
+        </button>
+        <button type="button" class="stage-photo stage-photo-right" data-photo-index="3" aria-label="Open photo: Split Rock Lighthouse">
+          <img src="assets/photos/split-rock-lighthouse.webp" alt="Nikki smiling on the rocky shore with Split Rock Lighthouse perched on the cliff behind her" width="1200" height="1800">
+        </button>
+      </div>
+    </section>
+
+    <section class="song-section" id="song" aria-labelledby="song-heading">
+      <div class="section-shell">
+        <div class="section-intro">
+          <h2 id="song-heading" class="section-title">Nhi Yen Kieu, That's You</h2>
+          <p class="section-copy">From Banda Nights in Apple Valley, an original birthday track written just for you. Press play to sing along with the synced lyrics.</p>
+        </div>
+
+        <div class="music-studio" id="music-studio">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span>Nikki</span>
+              </div>
+            </div>
+            <div class="album-sleeve">
+              <img src="assets/album-cover.webp" alt="Album artwork for Nhi Yen Kieu, That's You featuring a vintage trumpet bursting with colorful ribbons" width="1024" height="1024" loading="lazy">
+            </div>
+          </div>
+
+          <div class="player-panel">
+            <div class="player-controls-top">
+              <button type="button" class="btn-primary player-toggle" id="main-play-btn" aria-label="Play song">
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4.5" height="16" rx="1.2"/>
+                  <rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/>
+                </svg>
+                <span id="main-play-text">Play track</span>
+              </button>
+
+              <button type="button" class="mute-btn" id="mute-btn" aria-label="Mute audio">
+                <svg class="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                <svg class="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <line x1="22" y1="9" x2="16" y2="15"/>
+                  <line x1="16" y1="9" x2="22" y2="15"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="timeline-row">
+              <span class="time-readout" id="current-time">0:00</span>
+              <input type="range" class="seek-slider" id="seek-slider" min="0" max="181.66" step="0.1" value="0" aria-label="Seek song position">
+              <span class="time-readout" id="total-time">3:01</span>
+            </div>
+
+            <div class="lyrics-stage" aria-label="Synced song lyrics">
+              <div class="lyrics-viewport" id="lyrics-viewport" tabindex="0">
+                <ol class="lyrics-list" id="lyrics-list"></ol>
+              </div>
+              <p class="lyrics-hint">Click any line to jump straight to that moment in the song.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <audio id="birthday-audio" preload="metadata" src="assets/audio/nhi-yen-kieu-thats-you.mp3"></audio>
+    </section>
+
+    <section class="memories-section" id="memories" aria-labelledby="memories-heading">
+      <div class="section-shell">
+        <div class="section-intro">
+          <h2 id="memories-heading" class="section-title">Every mile is better with you</h2>
+          <p class="section-copy">From sunlit Utah canyons and red kayaks to Lake Superior cliffs, here are a few favorite frames from our adventures. Click any photo to view it up close.</p>
+        </div>
+
+        <div class="gallery-editorial" id="gallery-grid">
+          <figure class="memory-item memory-wide">
+            <button type="button" class="memory-trigger" data-photo-index="0" aria-label="View Zion Canyon Road photo larger">
+              <img src="assets/photos/zion-couple.webp" alt="Nikki and Vinay smiling together in front of layered red sandstone cliffs" width="1800" height="1200" loading="lazy">
+            </button>
+            <figcaption class="memory-caption">
+              <h3 class="memory-title">Zion Canyon Road</h3>
+              <p class="memory-note">Red rock mesas behind us and the kind of getaway smile we never want to pack away.</p>
+              <time class="memory-date" datetime="2025-04-25">April 2025</time>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item memory-tall">
+            <button type="button" class="memory-trigger" data-photo-index="1" aria-label="View Black Canyon Kayak photo larger">
+              <img src="assets/photos/black-canyon-kayak.webp" alt="Nikki and Vinay paddling a bright red tandem kayak across blue canyon water" width="1350" height="1800" loading="lazy">
+            </button>
+            <figcaption class="memory-caption">
+              <h3 class="memory-title">Black Canyon Kayak</h3>
+              <p class="memory-note">Two paddles, deep blue water, and my favorite co-captain in the front seat.</p>
+              <time class="memory-date" datetime="2025-05-24">May 2025</time>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item memory-tall">
+            <button type="button" class="memory-trigger" data-photo-index="3" aria-label="View Split Rock Lighthouse photo larger">
+              <img src="assets/photos/split-rock-lighthouse.webp" alt="Nikki in a burgundy jacket standing along the Lake Superior rocks below Split Rock Lighthouse" width="1200" height="1800" loading="lazy">
+            </button>
+            <figcaption class="memory-caption">
+              <h3 class="memory-title">Split Rock Lighthouse</h3>
+              <p class="memory-note">Crisp North Shore breeze, Lake Superior waves, and a lighthouse framing your smile.</p>
+              <time class="memory-date" datetime="2025-10-04">October 2025</time>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item memory-wide">
+            <button type="button" class="memory-trigger" data-photo-index="2" aria-label="View Virgin River Overlook photo larger">
+              <img src="assets/photos/zion-overlook.webp" alt="Nikki smiling on a sandstone trail above the green Virgin River valley in Zion National Park" width="1800" height="1200" loading="lazy">
+            </button>
+            <figcaption class="memory-caption">
+              <h3 class="memory-title">Virgin River Overlook</h3>
+              <p class="memory-note">Towering canyon walls stretched for miles, and somehow you still stole the whole frame.</p>
+              <time class="memory-date" datetime="2025-04-25">April 2025</time>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item memory-standard">
+            <button type="button" class="memory-trigger" data-photo-index="4" aria-label="View Zion Trail Steps photo larger">
+              <img src="assets/photos/zion-trail-smile.webp" alt="Nikki smiling with hands on her hips along a carved sandstone trail in Zion" width="1800" height="1200" loading="lazy">
+            </button>
+            <figcaption class="memory-caption">
+              <h3 class="memory-title">Red Rock Trailhead</h3>
+              <p class="memory-note">Halfway up the carved sandstone steps and still bringing all the sunshine.</p>
+              <time class="memory-date" datetime="2025-04-25">April 2025</time>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item memory-tall">
+            <button type="button" class="memory-trigger" data-photo-index="5" aria-label="View Palms and Blue Sky photo larger">
+              <img src="assets/photos/vegas-palms.webp" alt="Nikki walking under a tall palm tree with a cobalt blue glass tower behind her" width="1200" height="1800" loading="lazy">
+            </button>
+            <figcaption class="memory-caption">
+              <h3 class="memory-title">Palms and Cobalt Skies</h3>
+              <p class="memory-note">Pure weekend getaway energy under tall desert palms and bright blue skies.</p>
+              <time class="memory-date" datetime="2025-04-26">April 2025</time>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item memory-standard">
+            <button type="button" class="memory-trigger" data-photo-index="6" aria-label="View Canyon Canopy Overlook photo larger">
+              <img src="assets/photos/zion-valley.webp" alt="Nikki smiling along the sandstone cliffside overlooking sunlit green canyon trees" width="1800" height="1200" loading="lazy">
+            </button>
+            <figcaption class="memory-caption">
+              <h3 class="memory-title">Sunlit Canyon Canopy</h3>
+              <p class="memory-note">Every scenic detour turns into my favorite story when you are walking beside me.</p>
+              <time class="memory-date" datetime="2025-04-25">April 2025</time>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section" id="letter" aria-labelledby="letter-heading">
+      <div class="section-shell">
+        <div class="section-intro">
+          <h2 id="letter-heading" class="section-title">Here is to a hundred more years</h2>
+          <p class="section-copy">A small birthday note for the woman who turns simple weekly rituals and spontaneous trips into the best part of life.</p>
+        </div>
+
+        <div class="letter-layout">
+          <article class="stationery-sheet" aria-label="Birthday letter to Nikki">
+            <p class="letter-greeting">Dearest Nikki,</p>
+            <p>Happy Birthday to my favorite person, my favorite Apple Valley superstar, and the one who makes my heart go boom boom the second you walk into the room. Everything about you, from your warmth and drive to the way you light up every photo we take, makes life so much sweeter.</p>
+            <p>If I could wrap one wish for your birthday today, it would be a hundred more years of us doing all the things we love most. A hundred more years of Tuesday movie nights curled up together, debating what to watch and laughing through the credits. A hundred more birthday celebrations filled with light pink everything, sweet cake, and reminding you how deeply you are loved.</p>
+            <p>And of course, a hundred more years of packing our bags every couple of months for the next adventure, whether we are chasing red rock trails, paddling across blue canyon water, or standing on a windy lighthouse shore. Thank you for being so effortlessly wonderful, Nhi Yen Kieu. I cannot wait for every single year ahead with you.</p>
+            <p class="letter-signoff">Happy Birthday, my love.<br><span>Always cheering for you</span></p>
+          </article>
+
+          <div class="promises-column" aria-label="Birthday wishes for the years ahead">
+            <div class="promise-row">
+              <h3 class="promise-title">Tuesday movie nights forever</h3>
+              <p class="promise-copy">Blankets, shared snacks, and our sacred midweek tradition for the next hundred years and counting.</p>
+            </div>
+            <div class="promise-row">
+              <h3 class="promise-title">A hundred more birthday celebrations</h3>
+              <p class="promise-copy">Light pink blooms, glowing candles, and finding a brand new way to celebrate you every single year.</p>
+            </div>
+            <div class="promise-row">
+              <h3 class="promise-title">Vacations every couple of months</h3>
+              <p class="promise-copy">Always having the next trip on the calendar, from desert canyons and turquoise water to quiet coastal cliffs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wish-section" id="wish" aria-labelledby="wish-heading">
+      <div class="section-shell wish-shell">
+        <h2 id="wish-heading" class="section-title">Make a birthday wish</h2>
+        <p class="section-copy" id="wish-instruction">Tap any candle flame or press the button below to blow out all five candles and lock in your wish.</p>
+
+        <div class="cake-stage">
+          <svg class="birthday-cake" viewBox="0 0 360 300" role="img" aria-label="A two-tier light pink frosted birthday cake with five lit candles">
+            <defs>
+              <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f2c9d8"/>
+                <stop offset="50%" stop-color="#fffafd"/>
+                <stop offset="100%" stop-color="#f2c9d8"/>
+              </linearGradient>
+              <linearGradient id="tierBottomGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffd4e4"/>
+                <stop offset="100%" stop-color="#f5acc7"/>
+              </linearGradient>
+              <linearGradient id="tierTopGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffe4ee"/>
+                <stop offset="100%" stop-color="#f9bfd5"/>
+              </linearGradient>
+              <radialGradient id="flameGlow" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#fff8c8"/>
+                <stop offset="55%" stop-color="#ffbe4f"/>
+                <stop offset="100%" stop-color="#e8624a"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Soft shadow -->
+            <ellipse cx="180" cy="272" rx="138" ry="15" fill="#e9bdd0" opacity="0.45"/>
+
+            <!-- Cake stand plate -->
+            <ellipse cx="180" cy="262" rx="132" ry="16" fill="url(#plateGrad)" stroke="#e6adc2" stroke-width="2"/>
+            <ellipse cx="180" cy="258" rx="112" ry="10" fill="#ffffff" opacity="0.65"/>
+
+            <!-- Bottom tier -->
+            <rect x="68" y="182" width="224" height="74" rx="18" fill="url(#tierBottomGrad)" stroke="#e59bb8" stroke-width="2"/>
+            <!-- Bottom tier icing drips -->
+            <path d="M68 196 C68 182 80 180 94 180 L266 180 C280 180 292 182 292 196 C292 208 278 208 274 200 C269 191 258 216 248 214 C238 212 234 195 224 196 C214 197 209 218 198 218 C187 218 183 197 173 197 C163 197 157 215 147 214 C137 213 133 196 123 196 C113 196 107 214 96 213 C86 212 83 197 75 198 C71 199 68 201 68 196 Z" fill="#fff6f9"/>
+
+            <!-- Pearl piping bottom -->
+            <g fill="#fff8fb" stroke="#ebafc6" stroke-width="1">
+              <circle cx="84" cy="252" r="5"/>
+              <circle cx="100" cy="255" r="5"/>
+              <circle cx="116" cy="257" r="5"/>
+              <circle cx="132" cy="258" r="5"/>
+              <circle cx="148" cy="259" r="5"/>
+              <circle cx="164" cy="259.5" r="5"/>
+              <circle cx="180" cy="260" r="5"/>
+              <circle cx="196" cy="259.5" r="5"/>
+              <circle cx="212" cy="259" r="5"/>
+              <circle cx="228" cy="258" r="5"/>
+              <circle cx="244" cy="257" r="5"/>
+              <circle cx="260" cy="255" r="5"/>
+              <circle cx="276" cy="252" r="5"/>
+            </g>
+
+            <!-- Top tier -->
+            <rect x="102" y="118" width="156" height="66" rx="16" fill="url(#tierTopGrad)" stroke="#e59bb8" stroke-width="2"/>
+            <!-- Top icing drips -->
+            <path d="M102 130 C102 118 112 116 124 116 L236 116 C248 116 258 118 258 130 C258 140 247 141 242 134 C237 127 230 148 220 147 C210 146 206 132 197 132 C188 132 183 151 174 150 C165 149 161 132 152 132 C143 132 137 148 128 147 C119 146 116 133 108 134 C104 134 102 134 102 130 Z" fill="#fff9fb"/>
+
+            <!-- Cute ribbon bow on cake -->
+            <path d="M180 226 C166 216 154 222 158 232 C161 240 173 236 180 230 C187 236 199 240 202 232 C206 222 194 216 180 226 Z" fill="#d63b6c"/>
+            <circle cx="180" cy="228" r="4.5" fill="#b52b57"/>
+
+            <!-- Strawberries on rim -->
+            <g>
+              <path d="M90 174 C83 174 80 182 86 186 C90 189 94 186 96 182 C98 178 95 174 90 174 Z" fill="#d63b6c"/>
+              <path d="M87 174 L90 171 L93 174" fill="none" stroke="#4f8a5b" stroke-width="2" stroke-linecap="round"/>
+              <path d="M270 174 C265 174 262 178 264 182 C266 186 270 189 274 186 C280 182 277 174 270 174 Z" fill="#d63b6c"/>
+              <path d="M267 174 L270 171 L273 174" fill="none" stroke="#4f8a5b" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- 5 Interactive Candles -->
+            <g class="candle" data-candle="0" tabindex="0" role="button" aria-label="Blow out candle 1">
+              <rect x="122" y="76" width="12" height="42" rx="4" fill="#fff4f8" stroke="#e49db8" stroke-width="1.5"/>
+              <path d="M122 86 L134 92 M122 98 L134 104" stroke="#f28db0" stroke-width="2.5"/>
+              <line x1="128" y1="76" x2="128" y2="70" stroke="#4a2b38" stroke-width="1.8" stroke-linecap="round"/>
+              <g class="candle-flame">
+                <ellipse cx="128" cy="58" rx="11" ry="15" fill="#ffcf6e" opacity="0.32"/>
+                <path d="M128 45 C134 53 135 64 128 69 C121 64 122 53 128 45 Z" fill="url(#flameGlow)"/>
+              </g>
+              <path class="candle-smoke" d="M128 68 C124 60 132 54 127 46" fill="none" stroke="#b993a3" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <g class="candle" data-candle="1" tabindex="0" role="button" aria-label="Blow out candle 2">
+              <rect x="148" y="68" width="12" height="50" rx="4" fill="#ffd9e7" stroke="#df90ae" stroke-width="1.5"/>
+              <path d="M148 80 L160 86 M148 94 L160 100" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="154" y1="68" x2="154" y2="62" stroke="#4a2b38" stroke-width="1.8" stroke-linecap="round"/>
+              <g class="candle-flame">
+                <ellipse cx="154" cy="50" rx="11" ry="15" fill="#ffcf6e" opacity="0.32"/>
+                <path d="M154 37 C160 45 161 56 154 61 C147 56 148 45 154 37 Z" fill="url(#flameGlow)"/>
+              </g>
+              <path class="candle-smoke" d="M154 60 C150 52 158 46 153 38" fill="none" stroke="#b993a3" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <g class="candle" data-candle="2" tabindex="0" role="button" aria-label="Blow out candle 3">
+              <rect x="174" y="62" width="12" height="56" rx="4" fill="#fff4f8" stroke="#e49db8" stroke-width="1.5"/>
+              <path d="M174 74 L186 80 M174 88 L186 94 M174 102 L186 108" stroke="#d63b6c" stroke-width="2.5"/>
+              <line x1="180" y1="62" x2="180" y2="56" stroke="#4a2b38" stroke-width="1.8" stroke-linecap="round"/>
+              <g class="candle-flame">
+                <ellipse cx="180" cy="44" rx="12" ry="16" fill="#ffcf6e" opacity="0.36"/>
+                <path d="M180 30 C186 38 187 50 180 55 C173 50 174 38 180 30 Z" fill="url(#flameGlow)"/>
+              </g>
+              <path class="candle-smoke" d="M180 54 C176 46 184 40 179 32" fill="none" stroke="#b993a3" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <g class="candle" data-candle="3" tabindex="0" role="button" aria-label="Blow out candle 4">
+              <rect x="200" y="68" width="12" height="50" rx="4" fill="#ffd9e7" stroke="#df90ae" stroke-width="1.5"/>
+              <path d="M200 80 L212 86 M200 94 L212 100" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="206" y1="68" x2="206" y2="62" stroke="#4a2b38" stroke-width="1.8" stroke-linecap="round"/>
+              <g class="candle-flame">
+                <ellipse cx="206" cy="50" rx="11" ry="15" fill="#ffcf6e" opacity="0.32"/>
+                <path d="M206 37 C212 45 213 56 206 61 C199 56 200 45 206 37 Z" fill="url(#flameGlow)"/>
+              </g>
+              <path class="candle-smoke" d="M206 60 C202 52 210 46 205 38" fill="none" stroke="#b993a3" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <g class="candle" data-candle="4" tabindex="0" role="button" aria-label="Blow out candle 5">
+              <rect x="226" y="76" width="12" height="42" rx="4" fill="#fff4f8" stroke="#e49db8" stroke-width="1.5"/>
+              <path d="M226 86 L238 92 M226 98 L238 104" stroke="#f28db0" stroke-width="2.5"/>
+              <line x1="232" y1="76" x2="232" y2="70" stroke="#4a2b38" stroke-width="1.8" stroke-linecap="round"/>
+              <g class="candle-flame">
+                <ellipse cx="232" cy="58" rx="11" ry="15" fill="#ffcf6e" opacity="0.32"/>
+                <path d="M232 45 C238 53 239 64 232 69 C225 64 226 53 232 45 Z" fill="url(#flameGlow)"/>
+              </g>
+              <path class="candle-smoke" d="M232 68 C228 60 236 54 231 46" fill="none" stroke="#b993a3" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="wish-controls">
+          <button type="button" class="btn-primary" id="wish-btn">Blow out the candles</button>
+        </div>
+
+        <div class="wish-result" id="wish-result" aria-live="polite" hidden>
+          <p class="wish-reveal-text">Wish sealed for Nhi Yen Kieu! Next up: Tuesday's movie pick and planning our next getaway.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Made with love for Nhi Yen Kieu (Nikki)</p>
+      <a href="#top" class="footer-top-link">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Floating Mini-Player when scrolled away from song studio -->
+  <aside class="mini-player" id="mini-player" aria-label="Now playing" hidden>
+    <img src="assets/album-cover.webp" alt="" class="mini-art" width="44" height="44" loading="lazy">
+    <div class="mini-meta">
+      <p class="mini-title">Nhi Yen Kieu, That's You</p>
+      <p class="mini-lyric" id="mini-lyric">Banda Nights in Apple Valley</p>
+    </div>
+    <button type="button" class="mini-toggle" id="mini-play-btn" aria-label="Pause song">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/>
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="4.5" height="16" rx="1.2"/>
+        <rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Native Modal Lightbox Dialog (Modern Web Guidance) -->
+  <dialog id="photo-lightbox" class="photo-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-frame">
+      <div class="lightbox-topbar">
+        <h1 id="lightbox-title" class="lightbox-title">Photo</h1>
+        <form method="dialog">
+          <button type="submit" class="lightbox-close" aria-label="Close photo viewer" autofocus>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" fetchpriority="low">
+      </div>
+      <div class="lightbox-footer">
+        <div class="lightbox-text">
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <p id="lightbox-date" class="lightbox-date"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button type="button" class="lightbox-step" id="lightbox-prev" aria-label="Previous photo">Prev</button>
+          <span class="lightbox-counter" id="lightbox-counter">1 / 7</span>
+          <button type="button" class="lightbox-step" id="lightbox-next" aria-label="Next photo">Next</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
