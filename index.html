@@ -17,8 +17,31 @@
 
   <!-- Playful Cutie Patootie Birthday Intro Gate -->
   <section class="intro-gate" id="intro-gate" aria-labelledby="intro-title">
+    <!-- Soft pink hearts drifting up behind the card -->
+    <div class="intro-hearts" aria-hidden="true">
+      <span style="--x:6%;--s:0.9;--d:11s;--delay:0s"></span>
+      <span style="--x:14%;--s:0.6;--d:14s;--delay:3s"></span>
+      <span style="--x:23%;--s:1.1;--d:12s;--delay:6s"></span>
+      <span style="--x:31%;--s:0.7;--d:15s;--delay:1.5s"></span>
+      <span style="--x:42%;--s:0.8;--d:13s;--delay:8s"></span>
+      <span style="--x:52%;--s:1.2;--d:16s;--delay:4s"></span>
+      <span style="--x:61%;--s:0.65;--d:12s;--delay:9.5s"></span>
+      <span style="--x:69%;--s:1;--d:14s;--delay:2s"></span>
+      <span style="--x:78%;--s:0.75;--d:11s;--delay:6.5s"></span>
+      <span style="--x:86%;--s:1.15;--d:15s;--delay:0.8s"></span>
+      <span style="--x:93%;--s:0.7;--d:13s;--delay:5s"></span>
+      <span style="--x:47%;--s:0.55;--d:17s;--delay:11s"></span>
+    </div>
+
+    <div class="intro-stage">
+    <!-- Polaroid of us peeking out from behind the card -->
+    <figure class="intro-polaroid" aria-hidden="true">
+      <img src="assets/photos/zion-couple.webp" alt="" width="1800" height="1200" decoding="async">
+      <figcaption>you + me</figcaption>
+    </figure>
+
     <div class="intro-card" id="intro-card">
-      <svg class="intro-mascot" viewBox="0 0 140 140" role="img" aria-label="A smiling light pink heart wearing a tiny birthday party hat">
+      <svg class="intro-mascot" id="intro-mascot" viewBox="0 0 140 140" role="img" aria-label="A smiling light pink heart wearing a tiny birthday party hat">
         <defs>
           <linearGradient id="mascotHeart" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#ffd5e5"/>
@@ -28,6 +51,7 @@
         <!-- Tiny sparkles -->
         <path d="M22 44 L25 51 L32 54 L25 57 L22 64 L19 57 L12 54 L19 51 Z" fill="#e4a246" opacity="0.85"/>
         <path d="M118 36 L120 41 L125 43 L120 45 L118 50 L116 45 L111 43 L116 41 Z" fill="#d63b6c" opacity="0.7"/>
+        <g class="mascot-body">
         <!-- Party hat -->
         <polygon points="70,12 52,48 88,48" fill="#d63b6c"/>
         <circle cx="66" cy="34" r="3" fill="#ffe8f0"/>
@@ -39,13 +63,33 @@
         <!-- Cute rosy cheeks -->
         <ellipse cx="47" cy="77" rx="7.5" ry="4.5" fill="#d63b6c" opacity="0.28"/>
         <ellipse cx="93" cy="77" rx="7.5" ry="4.5" fill="#d63b6c" opacity="0.28"/>
-        <!-- Cute eyes -->
-        <circle cx="55" cy="68" r="4.2" fill="#341725"/>
-        <circle cx="53.7" cy="66.6" r="1.4" fill="#ffffff"/>
-        <circle cx="85" cy="68" r="4.2" fill="#341725"/>
-        <circle cx="83.7" cy="66.6" r="1.4" fill="#ffffff"/>
-        <!-- Sweet smile -->
-        <path d="M62 77 Q70 85 78 77" fill="none" stroke="#341725" stroke-width="3" stroke-linecap="round"/>
+        <!-- Happy face (default) -->
+        <g class="mascot-face mascot-face--happy">
+          <g class="mascot-eyes">
+            <circle cx="55" cy="68" r="4.2" fill="#341725"/>
+            <circle cx="53.7" cy="66.6" r="1.4" fill="#ffffff"/>
+            <circle cx="85" cy="68" r="4.2" fill="#341725"/>
+            <circle cx="83.7" cy="66.6" r="1.4" fill="#ffffff"/>
+          </g>
+          <path d="M62 77 Q70 85 78 77" fill="none" stroke="#341725" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- Pouty face (when the No button runs away) -->
+        <g class="mascot-face mascot-face--pout">
+          <path d="M49 64 L60 68" stroke="#341725" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M91 64 L80 68" stroke="#341725" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="55" cy="71" r="4" fill="#341725"/>
+          <circle cx="85" cy="71" r="4" fill="#341725"/>
+          <path d="M63 84 Q70 78 77 84" fill="none" stroke="#341725" stroke-width="3" stroke-linecap="round"/>
+          <path d="M92 78 Q95 84 92 87 Q89 84 92 78 Z" fill="#8fc8f2"/>
+        </g>
+        <!-- Joyful face (hovering or tapping Yes) -->
+        <g class="mascot-face mascot-face--joy">
+          <path d="M55 73 C55 73 48 68.5 48 64.5 C48 62.3 49.7 61 51.4 61 C53 61 54.2 62 55 63.4 C55.8 62 57 61 58.6 61 C60.3 61 62 62.3 62 64.5 C62 68.5 55 73 55 73 Z" fill="#d63b6c"/>
+          <path d="M85 73 C85 73 78 68.5 78 64.5 C78 62.3 79.7 61 81.4 61 C83 61 84.2 62 85 63.4 C85.8 62 87 61 88.6 61 C90.3 61 92 62.3 92 64.5 C92 68.5 85 73 85 73 Z" fill="#d63b6c"/>
+          <path d="M61 77 Q70 91 79 77 Z" fill="#341725"/>
+          <path d="M65 82 Q70 87 75 82" fill="#f28cb1"/>
+        </g>
+        </g>
       </svg>
 
       <h1 id="intro-title" class="intro-title">Are you a cutie patootie?</h1>
@@ -55,6 +99,15 @@
         <button type="button" class="btn-primary intro-yes" id="intro-yes-btn">Yes, obviously!</button>
         <button type="button" class="intro-no" id="intro-no-btn">No</button>
       </div>
+
+      <!-- Playful loading bar shown after she taps Yes -->
+      <div class="intro-loader" id="intro-loader" hidden>
+        <div class="intro-loader-track" id="intro-loader-track" role="progressbar" aria-label="Loading your birthday surprise" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="intro-loader-fill" id="intro-loader-fill"></div>
+        </div>
+        <p class="intro-loader-text">Loading 100 years of love... <span id="intro-loader-pct">0</span>%</p>
+      </div>
+    </div>
     </div>
   </section>
 

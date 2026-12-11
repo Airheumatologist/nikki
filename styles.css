@@ -102,6 +102,7 @@ a {
    Playful "Cutie Patootie" Birthday Intro Gate
    ========================================================================== */
 .intro-gate {
+  overflow: hidden;
   position: fixed;
   inset: 0;
   z-index: 65;
@@ -134,8 +135,14 @@ a {
   transition: filter 420ms var(--ease-out), transform 420ms var(--ease-out);
 }
 
+.intro-stage {
+  position: relative;
+  width: min(560px, 100%);
+}
+
 .intro-card {
   position: relative;
+  z-index: 1;
   width: min(560px, 100%);
   padding: clamp(2.1rem, 5vw, 3.25rem) clamp(1.5rem, 4.5vw, 2.75rem);
   border-radius: var(--radius-lg);
@@ -204,6 +211,7 @@ a {
   touch-action: none;
   transition: left 210ms var(--ease-out),
     top 210ms var(--ease-out),
+    transform 220ms var(--ease-out),
     background-color var(--dur-ui) var(--ease-out),
     border-color var(--dur-ui) var(--ease-out);
 }
@@ -222,6 +230,226 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .intro-no.is-dodging {
     transition: none;
+  }
+}
+
+/* Floating hearts drifting up behind the card */
+.intro-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.intro-hearts span {
+  position: absolute;
+  bottom: -60px;
+  left: var(--x);
+  width: calc(26px * var(--s));
+  height: calc(26px * var(--s));
+  opacity: 0;
+  background-color: #f28cb1;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29S2 20.5 2 10.6C2 6 5.6 3 9.4 3c2.7 0 5 1.5 6.6 3.8C17.6 4.5 19.9 3 22.6 3 26.4 3 30 6 30 10.6 30 20.5 16 29 16 29z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29S2 20.5 2 10.6C2 6 5.6 3 9.4 3c2.7 0 5 1.5 6.6 3.8C17.6 4.5 19.9 3 22.6 3 26.4 3 30 6 30 10.6 30 20.5 16 29 16 29z'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: introHeartFloat var(--d) linear var(--delay) infinite;
+}
+
+.intro-hearts span:nth-child(3n) {
+  background-color: #d63b6c;
+}
+
+.intro-hearts span:nth-child(4n) {
+  background-color: #ffc2d6;
+}
+
+@keyframes introHeartFloat {
+  0% {
+    transform: translate(0, 0) rotate(-8deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(18px, -55vh) rotate(8deg);
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-12px, -115vh) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+/* Polaroid of us peeking out from behind the card */
+.intro-polaroid {
+  position: absolute;
+  z-index: 0;
+  top: -48px;
+  right: -72px;
+  width: 168px;
+  margin: 0;
+  padding: 8px 8px 0;
+  background-color: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 14px 34px rgba(138, 46, 82, 0.2);
+  transform: rotate(9deg);
+  transform-origin: bottom left;
+  animation: introPolaroidSway 5s ease-in-out infinite;
+}
+
+.intro-polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.intro-polaroid figcaption {
+  padding: 0.35rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+@keyframes introPolaroidSway {
+  0%, 100% { transform: rotate(9deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@media (max-width: 640px) {
+  .intro-polaroid {
+    top: -64px;
+    right: 4px;
+    width: 104px;
+    padding: 6px 6px 0;
+  }
+}
+
+/* Mascot moods: bobbing, blinking, pouting and cheering */
+.intro-mascot {
+  overflow: visible;
+}
+
+.mascot-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mascotBob 2.6s ease-in-out infinite;
+}
+
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: mascotBlink 4.2s infinite;
+}
+
+.mascot-face {
+  transition: opacity 160ms var(--ease-out);
+}
+
+.mascot-face--pout,
+.mascot-face--joy {
+  opacity: 0;
+}
+
+.intro-mascot.is-pouting .mascot-face--happy,
+.intro-mascot.is-pouting .mascot-face--joy {
+  opacity: 0;
+}
+
+.intro-mascot.is-pouting .mascot-face--pout {
+  opacity: 1;
+}
+
+.intro-mascot.is-pouting .mascot-body {
+  animation: mascotShake 0.45s ease-in-out;
+}
+
+.intro-mascot.is-excited:not(.is-pouting) .mascot-face--happy {
+  opacity: 0;
+}
+
+.intro-mascot.is-excited:not(.is-pouting) .mascot-face--joy {
+  opacity: 1;
+}
+
+.intro-mascot.is-cheering .mascot-body {
+  animation: mascotJump 0.55s var(--ease-out) 3;
+}
+
+@keyframes mascotBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes mascotBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes mascotShake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-7deg); }
+  75% { transform: rotate(7deg); }
+}
+
+@keyframes mascotJump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-16px) scale(1.06, 0.96); }
+  70% { transform: translateY(0) scale(1.04, 0.94); }
+}
+
+/* "Loading 100 years of love" bar */
+.intro-loader {
+  margin-top: 1.65rem;
+  width: min(340px, 100%);
+}
+
+.intro-loader[hidden] {
+  display: none;
+}
+
+.intro-actions[hidden] {
+  display: none;
+}
+
+.intro-loader-track {
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.intro-loader-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f7a8c4, var(--accent));
+}
+
+.intro-loader-text {
+  margin: 0.7rem 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-hearts {
+    display: none;
+  }
+
+  .intro-polaroid,
+  .mascot-body,
+  .mascot-eyes,
+  .intro-mascot.is-pouting .mascot-body,
+  .intro-mascot.is-cheering .mascot-body {
+    animation: none;
   }
 }
 

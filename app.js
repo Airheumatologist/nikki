@@ -103,6 +103,35 @@
   const introYesBtn = document.getElementById("intro-yes-btn");
   const introNoBtn = document.getElementById("intro-no-btn");
   const introSubtitle = document.getElementById("intro-subtitle");
+  const introMascot = document.getElementById("intro-mascot");
+  const introActions = document.getElementById("intro-actions");
+  const introLoader = document.getElementById("intro-loader");
+  const introLoaderTrack = document.getElementById("intro-loader-track");
+  const introLoaderFill = document.getElementById("intro-loader-fill");
+  const introLoaderPct = document.getElementById("intro-loader-pct");
+
+  // The No button pleads a little more each time she chases it
+  const NO_LABELS = [
+    "Are you sure?",
+    "Really sure?",
+    "Pretty please?",
+    "Think again!",
+    "You'd break my heart",
+    "ok fine"
+  ];
+
+  // Mascot moods: pout when No runs away, light up when Yes is near
+  let poutTimer = 0;
+  const setMascotPout = () => {
+    introMascot.classList.add("is-pouting");
+    window.clearTimeout(poutTimer);
+    poutTimer = window.setTimeout(() => introMascot.classList.remove("is-pouting"), 900);
+  };
+  const setMascotExcited = (on) => introMascot.classList.toggle("is-excited", on);
+  introYesBtn.addEventListener("pointerenter", () => setMascotExcited(true));
+  introYesBtn.addEventListener("pointerleave", () => setMascotExcited(false));
+  introYesBtn.addEventListener("focus", () => setMascotExcited(true));
+  introYesBtn.addEventListener("blur", () => setMascotExcited(false));
 
   const TEASE_LINES = [
     "Nice try, Nikki.",
@@ -169,7 +198,13 @@
     introNoBtn.style.top = `${Math.round(nextY)}px`;
 
     introSubtitle.textContent = TEASE_LINES[dodgeCount % TEASE_LINES.length];
+    introNoBtn.textContent = NO_LABELS[Math.min(dodgeCount, NO_LABELS.length - 1)];
     dodgeCount += 1;
+
+    // Shrink the No button a little each time, down to a tiny "ok fine"
+    const noScale = Math.max(0.6, 1 - dodgeCount * 0.07);
+    introNoBtn.style.transform = `scale(${noScale.toFixed(3)})`;
+    setMascotPout();
 
     // Gently grow the Yes button with each dodge up to a tasteful cap
     const yesScale = Math.min(1.24, 1 + dodgeCount * 0.045);
@@ -196,22 +231,47 @@
     }
   });
 
+  const openSurprise = () => {
+    pageWrapper.removeAttribute("inert");
+    introGate.classList.add("is-leaving");
+    window.setTimeout(() => {
+      introGate.hidden = true;
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }, prefersReducedMotion.matches ? 0 : 420);
+  };
+
+  // Fill the "Loading 100 years of love" bar, then open the site
+  const runLoveLoader = (onDone) => {
+    introActions.hidden = true;
+    introLoader.hidden = false;
+    const duration = prefersReducedMotion.matches ? 300 : 1900;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 2.2);
+      const pct = Math.round(eased * 100);
+      introLoaderFill.style.width = `${pct}%`;
+      introLoaderPct.textContent = pct;
+      introLoaderTrack.setAttribute("aria-valuenow", pct);
+      if (t < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        window.setTimeout(onDone, prefersReducedMotion.matches ? 100 : 380);
+      }
+    };
+    window.requestAnimationFrame(step);
+  };
+
   introYesBtn.addEventListener("click", () => {
     introYesBtn.disabled = true;
     introNoBtn.hidden = true;
     introSubtitle.textContent = "Correct answer! Opening your birthday surprise...";
+    introMascot.classList.remove("is-pouting");
+    introMascot.classList.add("is-excited", "is-cheering");
     launchPetals(0.45, 72);
     playTrack(false);
 
-    const delay = prefersReducedMotion.matches ? 150 : 620;
-    window.setTimeout(() => {
-      pageWrapper.removeAttribute("inert");
-      introGate.classList.add("is-leaving");
-      window.setTimeout(() => {
-        introGate.hidden = true;
-        window.scrollTo({ top: 0, behavior: "auto" });
-      }, prefersReducedMotion.matches ? 0 : 420);
-    }, delay);
+    window.setTimeout(() => runLoveLoader(openSurprise), prefersReducedMotion.matches ? 0 : 450);
   });
 
   /* ------------------------------------------------------------------------
