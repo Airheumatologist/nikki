@@ -96,6 +96,125 @@
   ];
 
   /* ------------------------------------------------------------------------
+     Playful "Cutie Patootie" Intro Gate (unclickable dodging "No" button)
+     ------------------------------------------------------------------------ */
+  const introGate = document.getElementById("intro-gate");
+  const pageWrapper = document.getElementById("page-wrapper");
+  const introYesBtn = document.getElementById("intro-yes-btn");
+  const introNoBtn = document.getElementById("intro-no-btn");
+  const introSubtitle = document.getElementById("intro-subtitle");
+
+  const TEASE_LINES = [
+    "Nice try, Nikki.",
+    "Hmm, that button seems a little shy.",
+    "Apple Valley baddies are not allowed to click No.",
+    "Nope, try the pink button instead!",
+    "Come on, you know the real answer.",
+    "That No button is officially unclickable."
+  ];
+
+  let dodgeCount = 0;
+
+  const dodgeNoButton = (event) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const btnRect = introNoBtn.getBoundingClientRect();
+    const yesRect = introYesBtn.getBoundingClientRect();
+    const pad = 20;
+
+    // Move the button to fixed viewport coordinates on first dodge
+    if (!introNoBtn.classList.contains("is-dodging")) {
+      introNoBtn.style.left = `${btnRect.left}px`;
+      introNoBtn.style.top = `${btnRect.top}px`;
+      introNoBtn.classList.add("is-dodging");
+      // Force layout before moving to the new spot so CSS transition glides cleanly
+      void introNoBtn.offsetWidth;
+    }
+
+    const maxX = Math.max(pad, vw - btnRect.width - pad);
+    const maxY = Math.max(pad, vh - btnRect.height - pad);
+
+    let nextX = pad;
+    let nextY = pad;
+
+    for (let attempt = 0; attempt < 24; attempt++) {
+      const candX = pad + Math.random() * (maxX - pad);
+      const candY = pad + Math.random() * (maxY - pad);
+
+      const farFromCurrent =
+        Math.hypot(candX - btnRect.left, candY - btnRect.top) > Math.min(140, vw * 0.25);
+
+      const overlapsYes =
+        candX < yesRect.right + 20 &&
+        candX + btnRect.width > yesRect.left - 20 &&
+        candY < yesRect.bottom + 20 &&
+        candY + btnRect.height > yesRect.top - 20;
+
+      if (farFromCurrent && !overlapsYes) {
+        nextX = candX;
+        nextY = candY;
+        break;
+      }
+
+      nextX = candX;
+      nextY = candY;
+    }
+
+    introNoBtn.style.left = `${Math.round(nextX)}px`;
+    introNoBtn.style.top = `${Math.round(nextY)}px`;
+
+    introSubtitle.textContent = TEASE_LINES[dodgeCount % TEASE_LINES.length];
+    dodgeCount += 1;
+
+    // Gently grow the Yes button with each dodge up to a tasteful cap
+    const yesScale = Math.min(1.24, 1 + dodgeCount * 0.045);
+    introYesBtn.style.transform = `scale(${yesScale.toFixed(3)})`;
+  };
+
+  introNoBtn.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "touch") dodgeNoButton(e);
+  });
+  introNoBtn.addEventListener("pointerdown", dodgeNoButton);
+  introNoBtn.addEventListener("click", dodgeNoButton);
+  introNoBtn.addEventListener("focus", () => {
+    dodgeNoButton();
+    introYesBtn.focus();
+  });
+
+  window.addEventListener("resize", () => {
+    if (!introGate.hidden && introNoBtn.classList.contains("is-dodging")) {
+      const r = introNoBtn.getBoundingClientRect();
+      const clampedX = Math.min(Math.max(16, r.left), Math.max(16, window.innerWidth - r.width - 16));
+      const clampedY = Math.min(Math.max(16, r.top), Math.max(16, window.innerHeight - r.height - 16));
+      introNoBtn.style.left = `${Math.round(clampedX)}px`;
+      introNoBtn.style.top = `${Math.round(clampedY)}px`;
+    }
+  });
+
+  introYesBtn.addEventListener("click", () => {
+    introYesBtn.disabled = true;
+    introNoBtn.hidden = true;
+    introSubtitle.textContent = "Correct answer! Opening your birthday surprise...";
+    launchPetals(0.45, 72);
+    playTrack(false);
+
+    const delay = prefersReducedMotion.matches ? 150 : 620;
+    window.setTimeout(() => {
+      pageWrapper.removeAttribute("inert");
+      introGate.classList.add("is-leaving");
+      window.setTimeout(() => {
+        introGate.hidden = true;
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }, prefersReducedMotion.matches ? 0 : 420);
+    }, delay);
+  });
+
+  /* ------------------------------------------------------------------------
      Header Scroll Surface Separation
      ------------------------------------------------------------------------ */
   const header = document.getElementById("site-header");

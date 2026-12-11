@@ -95,7 +95,134 @@ a {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 60;
+  z-index: 80;
+}
+
+/* ==========================================================================
+   Playful "Cutie Patootie" Birthday Intro Gate
+   ========================================================================== */
+.intro-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background:
+    radial-gradient(ellipse 80% 65% at 50% 15%, #ffd2e4 0%, rgba(255, 224, 237, 0.85) 50%, #fff5f8 100%);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out), visibility 420ms;
+}
+
+.intro-gate.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.intro-gate[hidden] {
+  display: none;
+}
+
+.page-wrapper[inert] {
+  height: 100dvh;
+  overflow: hidden;
+  filter: blur(8px);
+  transform: scale(0.99);
+}
+
+.page-wrapper {
+  transition: filter 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.intro-card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: clamp(2.1rem, 5vw, 3.25rem) clamp(1.5rem, 4.5vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  box-shadow: 0 26px 70px rgba(138, 46, 82, 0.14);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intro-mascot {
+  width: 118px;
+  height: 118px;
+  margin-bottom: 0.75rem;
+}
+
+.intro-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.intro-subtitle {
+  margin: 0.85rem 0 0;
+  max-width: 38ch;
+  min-height: 3.3em;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+}
+
+.intro-actions {
+  margin-top: 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.intro-yes {
+  position: relative;
+  z-index: 2;
+  transition: background-color var(--dur-ui) var(--ease-out),
+    transform 220ms var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+
+.intro-no {
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--ink-muted);
+  font-size: var(--text-body);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: left 210ms var(--ease-out),
+    top 210ms var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out);
+}
+
+.intro-no:hover {
+  border-color: #e49db8;
+  background-color: var(--surface);
+}
+
+.intro-no.is-dodging {
+  position: fixed;
+  z-index: 75;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-no.is-dodging {
+    transition: none;
+  }
 }
 
 /* ==========================================================================

@@ -15,6 +15,50 @@
 <body>
   <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
+  <!-- Playful Cutie Patootie Birthday Intro Gate -->
+  <section class="intro-gate" id="intro-gate" aria-labelledby="intro-title">
+    <div class="intro-card" id="intro-card">
+      <svg class="intro-mascot" viewBox="0 0 140 140" role="img" aria-label="A smiling light pink heart wearing a tiny birthday party hat">
+        <defs>
+          <linearGradient id="mascotHeart" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd5e5"/>
+            <stop offset="100%" stop-color="#f6a2c2"/>
+          </linearGradient>
+        </defs>
+        <!-- Tiny sparkles -->
+        <path d="M22 44 L25 51 L32 54 L25 57 L22 64 L19 57 L12 54 L19 51 Z" fill="#e4a246" opacity="0.85"/>
+        <path d="M118 36 L120 41 L125 43 L120 45 L118 50 L116 45 L111 43 L116 41 Z" fill="#d63b6c" opacity="0.7"/>
+        <!-- Party hat -->
+        <polygon points="70,12 52,48 88,48" fill="#d63b6c"/>
+        <circle cx="66" cy="34" r="3" fill="#ffe8f0"/>
+        <circle cx="76" cy="40" r="2.8" fill="#ffe8f0"/>
+        <circle cx="70" cy="24" r="2.4" fill="#ffe8f0"/>
+        <circle cx="70" cy="11" r="6" fill="#ffd97d"/>
+        <!-- Heart body -->
+        <path d="M70 124 C70 124 22 94 22 62 C22 44 36 34 51 34 C60 34 67 39 70 46 C73 39 80 34 89 34 C104 34 118 44 118 62 C118 94 70 124 70 124 Z" fill="url(#mascotHeart)" stroke="#e48eb0" stroke-width="2.5"/>
+        <!-- Cute rosy cheeks -->
+        <ellipse cx="47" cy="77" rx="7.5" ry="4.5" fill="#d63b6c" opacity="0.28"/>
+        <ellipse cx="93" cy="77" rx="7.5" ry="4.5" fill="#d63b6c" opacity="0.28"/>
+        <!-- Cute eyes -->
+        <circle cx="55" cy="68" r="4.2" fill="#341725"/>
+        <circle cx="53.7" cy="66.6" r="1.4" fill="#ffffff"/>
+        <circle cx="85" cy="68" r="4.2" fill="#341725"/>
+        <circle cx="83.7" cy="66.6" r="1.4" fill="#ffffff"/>
+        <!-- Sweet smile -->
+        <path d="M62 77 Q70 85 78 77" fill="none" stroke="#341725" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <h1 id="intro-title" class="intro-title">Are you a cutie patootie?</h1>
+      <p class="intro-subtitle" id="intro-subtitle">Please answer honestly to unlock your birthday surprise, Nikki.</p>
+
+      <div class="intro-actions" id="intro-actions">
+        <button type="button" class="btn-primary intro-yes" id="intro-yes-btn">Yes, obviously!</button>
+        <button type="button" class="intro-no" id="intro-no-btn">No</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-wrapper" id="page-wrapper" inert>
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="#top" class="nav-brand">Nikki</a>
@@ -228,7 +272,7 @@
             <p class="letter-greeting">Dearest Nikki,</p>
             <p>Happy Birthday to my favorite person and the one who makes my heart go boom boom the second you walk into the room. Everything feels brighter with you beside me.</p>
             <p>Here is to a hundred more years of Tuesday movie nights, birthday celebrations, and packing our bags for a new getaway every couple of months. Thank you for being so wonderful, Nhi Yen Kieu.</p>
-            <p class="letter-signoff">Happy Birthday, my love.<br><span>Always cheering for you</span></p>
+            <p class="letter-signoff">Happy Birthday, Nikki.<br><span>Always cheering for you</span></p>
           </article>
 
           <div class="promises-column" aria-label="Birthday wishes for the years ahead">
@@ -398,6 +442,7 @@
       <a href="#top" class="footer-top-link">Back to top</a>
     </div>
   </footer>
+  </div>
 
   <!-- Floating Mini-Player when scrolled away from song studio -->
   <aside class="mini-player" id="mini-player" aria-label="Now playing" hidden>
