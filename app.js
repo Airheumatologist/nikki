@@ -136,10 +136,10 @@
   const TEASE_LINES = [
     "Nice try, Nikki.",
     "Hmm, that button seems a little shy.",
-    "Apple Valley baddies are not allowed to click No.",
+    "Apple Valley baddies are not allowed to click Noo doo.",
     "Nope, try the pink button instead!",
     "Come on, you know the real answer.",
-    "That No button is officially unclickable."
+    "That Noo doo button is officially unclickable."
   ];
 
   let dodgeCount = 0;
